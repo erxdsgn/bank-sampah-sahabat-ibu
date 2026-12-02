@@ -587,8 +587,27 @@ class AuthController extends Controller
     /**
      * Helper kirim link konfirmasi email bertanda tangan
      */
+    // private function sendConfirmationLink(User $user): void
+    // {
+    //     $verifyUrl = URL::temporarySignedRoute(
+    //         'verification.verify.link',
+    //         now()->addMinutes(60),
+    //         [
+    //             'id'   => $user->getKey(),
+    //             'hash' => sha1($user->getEmailForVerification()),
+    //         ]
+    //     );
+
+    //     Mail::to($user->email)->send(new ConfirmEmailMail($user->username, $verifyUrl));
+    // }
+
+
     private function sendConfirmationLink(User $user): void
     {
+
+        URL::forceRootUrl(config('app.url'));
+        URL::forceScheme('https');
+
         $verifyUrl = URL::temporarySignedRoute(
             'verification.verify.link',
             now()->addMinutes(60),
@@ -598,6 +617,8 @@ class AuthController extends Controller
             ]
         );
 
-        Mail::to($user->email)->send(new ConfirmEmailMail($user->username, $verifyUrl));
+        Mail::to($user->email)->send(
+            new ConfirmEmailMail($user->username, $verifyUrl)
+        );
     }
 }

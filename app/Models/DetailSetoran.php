@@ -26,7 +26,7 @@ class DetailSetoran extends Model
         'berat' => 'decimal:2',
         'harga_satuan' => 'decimal:2',
         'subtotal' => 'decimal:2',
-        'poin' => 'integer', // <-- DITAMBAHKAN: Casting poin ke integer
+        'poin' => 'integer', 
     ];
 
     /**
